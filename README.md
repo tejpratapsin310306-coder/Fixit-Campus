@@ -4,7 +4,7 @@ A simple web app where students report campus maintenance problems (broken fans,
 
 Made for the **Innovation & Design Thinking Lab (AID151)**, Department of Applied Sciences, GNIOT.
 
-**Live demo:** _add your GitHub Pages link here after you turn on Pages_
+**Live demo:** https://tejpratapsin310306-coder.github.io/Fixit-Campus/
 
 ## Features
 
