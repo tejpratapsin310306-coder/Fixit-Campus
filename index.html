@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>FixIt Campus: Student Maintenance Help Desk</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lora:wght@600;700&family=Source+Sans+3:wght@400;600;700&display=swap">
+<style>
+:root{--bg:#f3f6fb;--paper:#fff;--ink:#1b2a41;--mute:#5d6b82;--line:#d9e1ee;--navy:#1d3557;--gold:#f2b134;--red:#c9353f;--blue:#2b6cb0;--ok:#2f855a;--amb:#a85a00;--inp:#fff;--shadow:rgba(29,53,87,.35);box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:calc(80px + env(safe-area-inset-top,0px))}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#0f1729;--paper:#182238;--ink:#eaf0fa;--mute:#9fb0cb;--line:#2b3a57;--navy:#3b6cc4;--red:#ff7b84;--blue:#7fb2ff;--ok:#6fd49b;--amb:#f2b134;--inp:#111a2e;--shadow:rgba(0,0,0,.6)}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#0f1729;--paper:#182238;--ink:#eaf0fa;--mute:#9fb0cb;--line:#2b3a57;--navy:#3b6cc4;--red:#ff7b84;--blue:#7fb2ff;--ok:#6fd49b;--amb:#f2b134;--inp:#111a2e;--shadow:rgba(0,0,0,.6)}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;min-height:100vh;display:flex;flex-direction:column;color:var(--ink);font:16px/1.55 "Source Sans 3",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg)}
+h1,h2,h3{font-family:Lora,Georgia,"Times New Roman",serif;margin:0}
+.in{width:100%;max-width:1320px;margin:0 auto;padding:0 32px}
+
+/* site header */
+.site{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--paper);border-bottom:1px solid var(--line)}
+.site .in{display:flex;align-items:center;gap:24px;min-height:68px}
+.brand{display:flex;align-items:center;gap:12px}
+.logo{width:44px;height:44px;flex:none;border-radius:50%;background:var(--gold);display:grid;place-items:center;font-size:22px;border:3px solid var(--navy)}
+.brand b{display:block;font:700 22px/1.1 Lora,Georgia,serif}
+.brand span{font-size:13.5px;color:var(--mute)}
+nav{display:flex;gap:2px;margin-left:auto;align-self:stretch}
+nav button{font:inherit;font-weight:600;font-size:15px;white-space:nowrap;border:0;border-bottom:3px solid transparent;background:none;color:var(--mute);padding:0 14px;cursor:pointer}
+nav button:hover{color:var(--ink)}
+nav button.on{color:var(--ink);border-bottom-color:var(--gold)}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+
+.main{flex:1;padding:44px 0 64px}
+
+/* report page: pitch on the left, form on the right */
+.rep{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);grid-template-areas:"intro form" "more form";grid-template-rows:auto 1fr;column-gap:56px;row-gap:36px;align-items:start}
+.intro{grid-area:intro}.more{grid-area:more}.formcol{grid-area:form}
+h1{font-size:clamp(32px,3.5vw,48px);line-height:1.1;font-weight:700;letter-spacing:-.01em}
+.lead{font-size:18px;color:var(--mute);margin:16px 0 0;max-width:46ch}
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:28px}
+.kpi{border:1px solid var(--line);background:var(--paper);border-radius:10px;padding:14px 16px}
+.kpi b{display:block;font:700 32px/1.1 Lora,Georgia,serif;color:var(--blue)}
+.kpi span{font-size:14px;color:var(--mute)}
+.more h3{font-size:20px;margin:0 0 4px}
+.more .meta{margin:0 0 14px}
+.more section+section{margin-top:32px}
+.flow{list-style:none;margin:16px 0 0;padding:0}
+.flow li{position:relative;display:flex;gap:14px;padding-bottom:16px}
+.flow li:not(:last-child)::before{content:"";position:absolute;left:15px;top:32px;bottom:0;width:2px;background:var(--line)}
+.flow i{position:relative;z-index:1;flex:none;width:32px;height:32px;display:grid;place-items:center;border-radius:50%;background:var(--paper);border:2px solid var(--blue);color:var(--blue);font-style:normal;font-weight:700;font-size:15px}
+.flow b{display:block;line-height:1.3}
+.flow span{font-size:15px;color:var(--mute)}
+
+/* cards and form */
+.card{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:32px;box-shadow:0 22px 40px -30px var(--shadow)}
+.formcol h2{font-size:28px;margin-bottom:6px}
+h2{font-size:32px;line-height:1.15}
+h3{font-size:17px}
+label{display:block;font-weight:600;font-size:14.5px;margin:16px 0 5px}
+input,select,textarea{width:100%;font:inherit;color:var(--ink);background:var(--inp);border:1.5px solid var(--line);border-radius:8px;padding:11px 13px}
+input:hover,select:hover,textarea:hover{border-color:var(--mute)}
+textarea{resize:vertical;min-height:120px;line-height:1.5}
+.grid{display:grid;grid-template-columns:repeat(6,1fr);gap:0 16px}
+.grid>*{grid-column:span 3}.grid>.c2{grid-column:span 2}.grid>.c4{grid-column:span 4}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1.5px solid var(--line);background:var(--inp);color:var(--ink);padding:8px 15px;border-radius:99px;cursor:pointer;font:inherit}
+.chip:hover{border-color:var(--mute)}
+.chip.on{background:var(--navy);border-color:var(--navy);color:#fff;font-weight:600}
+.hint{font-size:14px;color:var(--mute);min-height:20px;align-self:center;padding-top:22px}
+.btn{font-weight:700;font-size:15px;font-family:inherit;background:var(--gold);color:#1b2a41;border:2px solid var(--gold);border-radius:8px;padding:11px 22px;cursor:pointer;margin-top:14px}
+.btn:hover{filter:brightness(1.07)}
+.btn.sm{padding:7px 14px;font-size:14px;margin:0}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--line);font-weight:600}
+.btn.ghost:hover{border-color:var(--mute);filter:none}
+.btn:disabled{opacity:.55;cursor:default}
+.actions{display:flex;flex-wrap:wrap;align-items:center;gap:16px;margin-top:22px}
+.actions .btn{margin:0;padding:13px 30px;font-size:16px}
+.msg{color:var(--red);font-size:14.5px;margin:0;min-height:20px;flex:1 1 240px}
+
+/* inner pages */
+.phead{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px 32px;margin-bottom:28px}
+.phead p{margin:6px 0 0;color:var(--mute);font-size:17px;max-width:62ch}
+.filters{display:flex;gap:10px;flex-wrap:wrap}
+.filters select{width:auto;min-width:200px}
+.split{display:grid;grid-template-columns:380px minmax(0,1fr);gap:32px;align-items:start}
+.split .card{padding:24px}
+.seg{display:flex;border:1.5px solid var(--line);border-radius:8px;overflow:hidden}
+.seg button{flex:1;padding:10px;border:0;background:var(--inp);color:var(--ink);font:inherit;font-weight:600;font-size:14.5px;cursor:pointer}
+.seg button.on{background:var(--navy);color:#fff}
+#t-out:empty::before{content:"Your complaint and its progress will show here.";display:block;padding:56px 24px;text-align:center;color:var(--mute);border:1.5px dashed var(--line);border-radius:14px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,360px),1fr));gap:16px}
+.cards.wide{grid-template-columns:repeat(auto-fill,minmax(min(100%,500px),1fr))}
+.cards>.empty,.cards>p{grid-column:1/-1}
+#a-body.narrow{max-width:520px;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:28px}
+
+/* complaint cards */
+.job{display:flex;flex-direction:column;border:1px solid var(--line);border-left:6px solid var(--line);background:var(--paper);border-radius:6px 12px 12px 6px;padding:16px 18px}
+.cards .job{margin:0}
+#t-out .job,#a-body>.job,#side-list .job{margin-bottom:14px}
+.job.High{border-left-color:var(--red)}.job.Medium{border-left-color:var(--gold)}.job.Low{border-left-color:var(--blue)}
+.job.mini{padding:12px 14px;margin-bottom:10px}
+.job.mini p{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin:4px 0}
+.job .row{margin-top:auto;padding-top:10px}
+.top{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between}
+.job b.id{font:700 17px Lora,Georgia,serif}
+.job p{margin:6px 0}
+.meta{font-size:14px;color:var(--mute)}
+.b{display:inline-block;padding:1px 9px;border-radius:99px;font-size:12.5px;font-weight:600;border:1.5px solid currentColor}
+.s0{color:var(--mute)}.s1{color:var(--blue)}.s2{color:var(--amb)}.s3{color:var(--ok)}.s4{color:var(--red)}
+.p-High{color:var(--red)}.p-Medium{color:var(--amb)}.p-Low{color:var(--blue)}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.row>*{flex:1 1 140px;width:auto}.row>.btn{flex:0 0 auto}
+.steps{display:flex;margin:18px 0 12px}
+.st{flex:1;text-align:center;position:relative;font-size:13px;color:var(--mute)}
+.st i{display:grid;place-items:center;width:30px;height:30px;margin:0 auto 4px;border-radius:50%;background:var(--line);color:var(--ink);font-style:normal;font-weight:700;position:relative;z-index:1}
+.st:not(:first-child)::before{content:"";position:absolute;top:13px;right:50%;width:100%;height:4px;background:var(--line)}
+.st.done i{background:var(--ok);color:var(--paper)}
+.st.done:not(:first-child)::before{background:var(--ok)}
+.st.cur{color:var(--ink);font-weight:700}
+.log{margin:8px 0 0;padding:0;list-style:none;border-left:2px solid var(--line)}
+.log li{padding:2px 0 8px 14px;font-size:15px}
+.rejbox{border:1px solid var(--red);background:rgba(201,53,63,.08);border-radius:8px;padding:12px 14px;margin:12px 0}
+.rejbox p{margin:4px 0}
+.empty{color:var(--mute);padding:14px 0;text-align:center}
+
+/* office dashboard */
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:16px}
+.stat{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:16px}
+.stats .stat b{display:block;font:700 30px Lora,Georgia,serif}
+.stat h3{margin-bottom:8px}
+.stat span{font-size:14px;color:var(--mute)}
+.bar{display:grid;grid-template-columns:120px 1fr 26px;gap:8px;align-items:center;margin:7px 0;font-size:14.5px}
+.bar div{background:var(--line);height:12px;border-radius:3px;overflow:hidden}
+.bar u{display:block;height:100%;background:var(--blue)}
+.prof{display:flex;gap:14px;align-items:center;margin:10px 0 16px;padding:14px 16px;border:1px solid var(--line);border-radius:12px;background:var(--paper)}
+#a-body.narrow .prof{background:var(--bg)}
+.prof .btn{margin-left:auto}
+.av{width:48px;height:48px;flex:none;border-radius:50%;background:var(--navy);color:#fff;display:grid;place-items:center;font:700 17px Lora,Georgia,serif}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:0 0 8px}
+
+/* design page */
+.dt-top{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:16px;margin-bottom:16px}
+.dt-top h3,.four h3,.card.dt h3{font-size:20px}
+.dt-top p,.four p,.card.dt p{margin:8px 0 0}
+.hmw{border-top:4px solid var(--gold)}
+.four{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-bottom:16px}
+.four .card,.card.dt{padding:24px}
+.four .card{border-top:4px solid var(--gold)}
+.card.dt{border-top:4px solid var(--gold)}
+
+/* footer */
+footer{background:var(--paper);border-top:1px solid var(--line);color:var(--mute);font-size:14.5px}
+footer .in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 32px;padding-top:22px;padding-bottom:22px}
+footer b{color:var(--ink)}
+
+#toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(18px + env(safe-area-inset-bottom,0px));background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:6px;font-size:14.5px;max-width:90%;z-index:40}
+#modal{position:fixed;inset:0;background:rgba(14,22,40,.6);display:grid;place-items:center;padding:16px;z-index:30}
+.dlg{width:min(440px,100%);background:var(--paper);border-radius:14px;padding:26px 24px 22px;text-align:center;border-top:6px solid var(--ok);box-shadow:0 24px 60px -20px rgba(0,0,0,.6);animation:pop .28s ease-out}
+.dlg h2{margin:8px 0 4px;font-size:26px}
+.tick{width:66px;height:66px}
+.tick circle{fill:var(--ok)}
+.tick path{fill:none;stroke:#fff;stroke-width:5;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:40;stroke-dashoffset:40;animation:draw .5s .25s forwards}
+.idbox{border:2px dashed var(--navy);border-radius:10px;padding:10px;margin:14px 0}
+.idbox b{display:block;font:700 30px Lora,Georgia,serif;letter-spacing:1px}
+.dlg .row{justify-content:center}
+@keyframes pop{from{transform:scale(.92);opacity:0}to{transform:none;opacity:1}}
+@keyframes draw{to{stroke-dashoffset:0}}
+@media(prefers-reduced-motion:reduce){.dlg{animation:none}.tick path{animation:none;stroke-dashoffset:0}}
+
+@media(max-width:1100px){
+  .rep{grid-template-columns:1fr;grid-template-areas:"intro" "form" "more";grid-template-rows:auto;row-gap:32px}
+  .split{grid-template-columns:1fr}
+  .four{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .dt-top{grid-template-columns:1fr}
+}
+@media(max-width:760px){
+  .in{padding:0 16px}
+  .site .in{flex-wrap:wrap;gap:0;padding-top:10px;padding-bottom:0}
+  nav{order:3;width:100%;margin:0;overflow-x:auto;min-height:48px}
+  .main{padding:28px 0 48px}
+  .card{padding:20px}
+  h2{font-size:26px}
+  .grid{grid-template-columns:1fr}.grid>*,.grid>.c2,.grid>.c4{grid-column:auto}
+  .hint{padding-top:6px}
+  .two,.four{grid-template-columns:1fr}
+  .bar{grid-template-columns:100px 1fr 24px}
+  .filters,.filters select{width:100%}
+}
+</style>
+</head>
+<body>
+
+<header class="site"><div class="in">
+  <div class="brand"><div class="logo" aria-hidden="true">🎓</div><div><b>FixIt Campus</b><span>Student Maintenance Help Desk</span></div></div>
+  <nav id="nav" aria-label="Main">
+    <button data-t="report" class="on">📝 Report a problem</button><button data-t="track">🔎 Track status</button><button data-t="board">📋 Campus board</button><button data-t="admin">🔐 Maintenance office</button><button data-t="dt">💡 How we designed it</button>
+  </nav>
+</div></header>
+
+<main class="main"><div class="in">
+
+<section id="report" class="page">
+<div class="rep">
+  <div class="intro">
+    <h1>Something broken on campus? Tell us in two minutes.</h1>
+    <p class="lead">You get a complaint ID as soon as you submit, and you can watch the repair move from registered to fixed.</p>
+    <div class="kpis" id="kpis"></div>
+  </div>
+
+  <div class="formcol card">
+    <h2>Register a complaint</h2>
+    <p class="meta" style="margin:0">Give a few details so the right team can find the problem.</p>
+    <div class="grid">
+      <div><label for="f-name">Your name</label><input id="f-name" maxlength="40" placeholder="e.g. Riya Sharma"></div>
+      <div><label for="f-roll">Student ID</label><input id="f-roll" maxlength="20" placeholder="e.g. 25CS101"></div>
+      <div class="c2"><label for="f-zone">Block or area</label><select id="f-zone"></select></div>
+      <div class="c2"><label for="f-floor">Floor</label><select id="f-floor"></select></div>
+      <div class="c2"><label for="f-room">Room number</label><input id="f-room" maxlength="12" placeholder="e.g. 204"></div>
+    </div>
+    <label id="f-cat-lab">What kind of problem?</label>
+    <div class="chips" id="f-cats" role="group" aria-labelledby="f-cat-lab"></div>
+    <label for="f-desc">Describe the problem</label>
+    <textarea id="f-desc" rows="4" maxlength="300" placeholder="e.g. The ceiling fan makes a loud noise and sparks sometimes"></textarea>
+    <div class="grid">
+      <div class="c2"><label for="f-pri">Priority</label><select id="f-pri"><option>Low</option><option selected>Medium</option><option>High</option></select></div>
+      <div class="hint c4" id="hint">Priority is suggested automatically from words like leak, spark or smoke.</div>
+    </div>
+    <div class="actions"><button class="btn" id="submit">Submit complaint</button><div class="msg" id="msg" role="alert"></div></div>
+  </div>
+
+  <div class="more">
+    <section>
+      <h3>What happens after you submit</h3>
+      <ol class="flow">
+        <li><i>1</i><div><b>Registered</b><span>You get a complaint ID right away.</span></div></li>
+        <li><i>2</i><div><b>Assigned</b><span>The maintenance office sends the right team.</span></div></li>
+        <li><i>3</i><div><b>In progress</b><span>The team starts work and leaves remarks you can read.</span></div></li>
+        <li><i>4</i><div><b>Resolved</b><span>The fix is checked and the board is updated.</span></div></li>
+      </ol>
+    </section>
+    <section>
+      <h3>Already reported by someone else?</h3>
+      <p class="meta">Press “Me too” on an open issue instead of filing a duplicate. <button class="btn sm ghost" data-go="board" style="margin-left:4px">See all issues</button></p>
+      <div id="side-list"></div>
+    </section>
+  </div>
+</div>
+</section>
+
+<section id="track" class="page" hidden>
+<div class="phead"><div><h2>Track your complaint</h2><p>See where your complaint stands, step by step.</p></div></div>
+<div class="split">
+  <div class="card">
+    <div class="seg" id="t-mode"><button class="on" data-m="id">I have my complaint ID</button><button data-m="sid">I forgot it, use Student ID</button></div>
+    <label for="t-q" id="t-lab">Complaint ID</label>
+    <div class="row"><input id="t-q" placeholder="e.g. CMP-1001 or 1001"><button class="btn sm" id="t-go">Show status</button></div>
+  </div>
+  <div id="t-out"></div>
+</div>
+</section>
+
+<section id="board" class="page" hidden>
+<div class="phead">
+  <div><h2>Campus board</h2><p>Same problem as someone else? Press “Me too” instead of filing a duplicate. The most urgent and most-voted issues rise to the top.</p></div>
+  <div class="filters"><select id="b-zone" aria-label="Location"></select><select id="b-st" aria-label="Status"><option value="open">Open issues</option><option value="done">Resolved</option><option value="rej">Rejected</option><option value="all">Everything</option></select></div>
+</div>
+<div class="cards" id="b-list"></div>
+</section>
+
+<section id="admin" class="page" hidden>
+<div class="phead"><div><h2>Maintenance office</h2><p>Review, assign and close complaints.</p></div></div>
+<div id="a-body"></div>
+</section>
+
+<section id="dt" class="page" hidden>
+<div class="phead"><div><h2>How we designed it</h2><p>The design thinking steps behind this prototype.</p></div></div>
+<div class="dt-top">
+  <div class="card"><h3>Problem we are solving</h3><p>Students and staff notice broken fans, leaking taps and dead Wi-Fi every day, but complaints go through registers and word of mouth. Nobody knows who is fixing what, so the same issue is reported five times and still waits for weeks.</p></div>
+  <div class="card hmw"><h3>How might we</h3><p>make reporting a two-minute job and make every fix visible to everyone?</p></div>
+</div>
+<div class="four">
+  <div class="card"><h3>Empathize</h3><p>Talked to hostel residents, lab staff and the maintenance team. Students feel ignored; staff lack clear, located, prioritized requests.</p></div>
+  <div class="card"><h3>Define</h3><p>Needs: easy reporting, a complaint ID, honest status updates, and a single view for the maintenance office.</p></div>
+  <div class="card"><h3>Ideate</h3><p>Ideas: QR codes on rooms, a WhatsApp bot, a shared board with “Me too” votes, automatic urgency detection. We picked the board plus auto-priority.</p></div>
+  <div class="card"><h3>Prototype</h3><p>This web app: report form, ID and Student ID tracker, public board, and an office panel with staff ID login, assignment, rejection with reasons and statistics. It runs fully in the browser.</p></div>
+</div>
+<div class="card dt"><h3>Test</h3><p>Ask 5 classmates to report a fault and track it. Note where they hesitate, then improve the labels and flow. Future scope: photo upload, SMS alerts, a database backend and QR codes per room.</p></div>
+</section>
+
+</div></main>
+
+<footer><div class="in"><span><b>FixIt Campus</b>, Student Maintenance Help Desk</span><span>Innovation &amp; Design Thinking Lab, B.Tech First Year. Team members: add your names here.</span></div></footer>
+
+<div id="modal" hidden><div class="dlg" role="dialog" aria-modal="true" aria-labelledby="m-title">
+<svg class="tick" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30"/><path d="M19 33l9 9 17-19"/></svg>
+<h2 id="m-title">Complaint submitted</h2>
+<p class="meta" id="m-sum"></p>
+<div class="idbox"><span class="meta">Your complaint ID</span><b id="m-id"></b></div>
+<p class="meta">Note this ID down. If you forget it, you can still find your complaint with your Student ID on the Track status page.</p>
+<div class="row"><button class="btn sm ghost" id="m-copy">Copy ID</button><button class="btn sm ghost" id="m-track">Track status</button><button class="btn sm" id="m-done">Done</button></div>
+</div></div>
+<div id="toast" hidden></div>
+
+<script>
+const KEY="fixit_campus_v3",DAY=864e5;
+const ZONES=["Main Block","Library","Hostel A (Boys)","Hostel B (Girls)","Canteen","Sports Ground","Lab Complex","Gate and Parking"];
+const FLOORS=["Ground floor","1st floor","2nd floor","3rd floor","4th floor","Outdoor / N/A"];
+const CATS={"Electrical":"⚡","Plumbing":"🚰","Furniture":"🪑","Cleaning":"🧹","Wi-Fi / IT":"📶","Other":"🔧"};
+const TEAMS=["Electrician","Plumber","Carpenter","Housekeeping","IT Support","Civil Works"];
+const STAGES=["Registered","Assigned","In progress","Resolved","Rejected"];
+const HIGH=["spark","short circuit","fire","smoke","leak","burst","flood","shock","exposed wire","gas","broken glass","collapse"];
+const W={High:3,Medium:2,Low:1};
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const norm=s=>String(s).replace(/\s+/g,"").toUpperCase();
+const fmt=t=>new Date(t).toLocaleString("en-IN",{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"});
+const age=t=>{const d=Math.floor((Date.now()-t)/DAY);return d<1?"today":d+(d==1?" day":" days")+" ago"};
+const where=i=>esc(i.zone)+(i.room?", Room "+esc(i.room):"")+(i.floor?", "+esc(i.floor):"");
+let db=load(),selCat="",priTouched=false,isAdmin=false,tmode="id",lastId="";
+
+function mk(id,zone,room,floor,cat,desc,pri,stage,team,days,votes,rej){
+  const t0=Date.now()-days*DAY,notes=["Complaint registered","Assigned to "+team,"Work started by "+team,"Fixed and verified"],log=[];
+  if(stage===4)log.push({s:0,t:t0,note:notes[0]},{s:4,t:t0+DAY*.5,note:"Rejected: "+rej,by:"Mr. Ramesh Kumar"});
+  else for(let i=0;i<=stage;i++)log.push({s:i,t:t0+i*DAY*.6,note:notes[i]});
+  return{id,name:"Sample student",roll:"25CS"+id.slice(-3),zone,room,floor,cat,desc,pri,stage,team:team||"",log,votes,t:t0,reason:rej||"",rejBy:rej?"Mr. Ramesh Kumar, Maintenance Supervisor":""};
+}
+function seed(){return{n:1007,voted:[],items:[
+  mk("CMP-1006","Hostel B (Girls)","","3rd floor","Other","Please repaint the whole corridor, the walls look old.","Low",4,"",3,0,"Repainting is part of the yearly renovation plan and is not a maintenance fault. Please contact the hostel warden."),
+  mk("CMP-1005","Canteen","","Ground floor","Cleaning","Dustbin is overflowing and attracting flies.","Low",0,"",0,1),
+  mk("CMP-1004","Lab Complex","L3","1st floor","Furniture","Two benches have broken legs and are unsafe to sit on.","Low",3,"Carpenter",6,2),
+  mk("CMP-1003","Main Block","204","2nd floor","Electrical","Two ceiling fans are not working during afternoon classes.","Medium",0,"",1,3),
+  mk("CMP-1002","Library","RH-2","2nd floor","Wi-Fi / IT","Wi-Fi keeps disconnecting, hard to use online journals.","Medium",1,"IT Support",4,11),
+  mk("CMP-1001","Hostel A (Boys)","112","1st floor","Plumbing","Tap is leaking continuously and the floor is flooded.","High",2,"Plumber",2,6)
+]}}
+function load(){try{const r=localStorage.getItem(KEY);if(r)return JSON.parse(r)}catch(e){}return seed()}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(db))}catch(e){}renderKpis();renderSide()}
+function renderKpis(){const i=db.items,d=i.filter(x=>x.stage===3).length;$("#kpis").innerHTML=`<div class="kpi"><b>${i.length}</b><span>Reported</span></div><div class="kpi"><b>${i.filter(x=>x.stage<3).length}</b><span>Open</span></div><div class="kpi"><b>${d}</b><span>Fixed</span></div>`}
+let tt;function toast(m){const t=$("#toast");t.textContent=m;t.hidden=false;clearTimeout(tt);tt=setTimeout(()=>t.hidden=true,2600)}
+
+/* open issues next to the form */
+function renderSide(){
+  const l=db.items.filter(i=>i.stage<3).sort((a,b)=>(W[b.pri]*10+b.votes)-(W[a.pri]*10+a.votes)).slice(0,3);
+  $("#side-list").innerHTML=l.length?l.map(it=>{const v=db.voted.includes(it.id);return `<div class="job mini ${it.pri}"><div class="top"><b class="id">${it.id}</b><span class="b p-${it.pri}">${it.pri}</span></div><p>${CATS[it.cat]} ${esc(it.desc)}</p><div class="meta">${where(it)}</div><div class="row"><button class="btn sm ghost" data-vote="${it.id}" ${v?"disabled":""}>${v?"Counted":"Me too"} (${it.votes})</button></div></div>`}).join(""):`<p class="empty">No open issues right now.</p>`;
+}
+
+/* tabs */
+function show(t){$$(".page").forEach(s=>s.hidden=s.id!==t);$$("#nav button").forEach(b=>b.classList.toggle("on",b.dataset.t===t));if(t==="board")renderBoard();if(t==="admin")renderAdmin();window.scrollTo(0,0)}
+document.addEventListener("click",e=>{const g=e.target.closest("[data-t],[data-go]");if(g)show(g.dataset.t||g.dataset.go)});
+
+/* report */
+$("#f-zone").innerHTML=ZONES.map(z=>`<option>${z}</option>`).join("");
+$("#f-floor").innerHTML=FLOORS.map(f=>`<option>${f}</option>`).join("");
+$("#f-cats").innerHTML=Object.keys(CATS).map(c=>`<button type="button" class="chip" data-c="${c}">${CATS[c]} ${c}</button>`).join("");
+$("#f-cats").onclick=e=>{const c=e.target.dataset.c;if(!c)return;selCat=c;$$(".chip").forEach(x=>x.classList.toggle("on",x.dataset.c===c))};
+$("#f-pri").onchange=()=>priTouched=true;
+$("#f-desc").oninput=e=>{
+  const d=e.target.value.toLowerCase(),hit=HIGH.find(k=>d.includes(k));
+  if(hit&&!priTouched){$("#f-pri").value="High";$("#hint").textContent="This looks urgent (“"+hit+"”), so we set the priority to High. You can change it."}
+  else if(!hit&&!priTouched){$("#f-pri").value="Medium";$("#hint").textContent="Priority is suggested automatically from words like leak, spark or smoke."}
+};
+$("#submit").onclick=()=>{
+  const name=$("#f-name").value.trim(),desc=$("#f-desc").value.trim(),sid=$("#f-roll").value.trim();
+  if(!name||!sid||!selCat||desc.length<10){$("#msg").textContent="Add your name and Student ID, pick a problem type and describe it in at least 10 characters.";return}
+  $("#msg").textContent="";
+  const id="CMP-"+db.n++,now=Date.now();
+  const it={id,name,roll:sid,zone:$("#f-zone").value,room:$("#f-room").value.trim(),floor:$("#f-floor").value,cat:selCat,desc,pri:$("#f-pri").value,stage:0,team:"",log:[{s:0,t:now,note:"Complaint registered"}],votes:0,t:now};
+  db.items.unshift(it);save();
+  ["f-name","f-roll","f-room","f-desc"].forEach(i=>$("#"+i).value="");
+  selCat="";priTouched=false;$("#f-pri").value="Medium";$$(".chip").forEach(x=>x.classList.remove("on"));
+  openModal(it);
+};
+
+/* success popup */
+function openModal(it){
+  lastId=it.id;$("#m-id").textContent=it.id;
+  $("#m-sum").innerHTML=CATS[it.cat]+" "+esc(it.cat)+" problem at "+where(it);
+  $("#modal").hidden=false;$("#m-done").focus();
+}
+function closeModal(){$("#modal").hidden=true}
+$("#m-done").onclick=closeModal;
+$("#modal").onclick=e=>{if(e.target.id==="modal")closeModal()};
+document.addEventListener("keydown",e=>{if(e.key==="Escape")closeModal()});
+$("#m-track").onclick=()=>{closeModal();goTrack(lastId)};
+$("#m-copy").onclick=()=>{
+  try{navigator.clipboard.writeText(lastId).then(()=>toast("Copied "+lastId),()=>toast("Could not copy. Please note the ID down."))}catch(e){toast("Could not copy. Please note the ID down.")}
+};
+
+/* track */
+function setMode(m){tmode=m;$$("#t-mode button").forEach(b=>b.classList.toggle("on",b.dataset.m===m));$("#t-lab").textContent=m==="id"?"Complaint ID":"Student ID";$("#t-q").placeholder=m==="id"?"e.g. CMP-1001 or 1001":"e.g. 25CS001";$("#t-q").value="";$("#t-out").innerHTML=""}
+function goTrack(id){show("track");setMode("id");$("#t-q").value=id;renderTrack(id)}
+$("#t-mode").onclick=e=>{if(e.target.dataset.m)setMode(e.target.dataset.m)};
+document.addEventListener("click",e=>{if(e.target.dataset.sid!==undefined){setMode("sid");$("#t-q").focus()}});
+function trackCard(it){
+  const rej=it.stage===4;
+  return `<div class="job ${it.pri}"><div class="top"><b class="id">${it.id}</b><span class="b s${it.stage}">${STAGES[it.stage]}</span></div>
+  <p>${CATS[it.cat]} <b>${esc(it.cat)}</b> at ${where(it)}</p><p>${esc(it.desc)}</p>
+  <div class="meta">Student ID ${esc(it.roll||"-")}. Priority ${it.pri}. Filed ${age(it.t)}${it.team?". Handled by "+esc(it.team):""}.</div>
+  ${rej?`<div class="rejbox"><b>This complaint was rejected</b><p>Reason: ${esc(it.reason||"Not specified")}</p><p class="meta">Decision by ${esc(it.rejBy||"Maintenance office")}. If you think this is a mistake, file a new complaint with more details.</p></div>`:`<div class="steps">${STAGES.slice(0,4).map((s,i)=>`<div class="st ${i<=it.stage?"done":""} ${i===it.stage?"cur":""}"><i>${i<=it.stage?"✓":i+1}</i>${s}</div>`).join("")}</div>`}
+  <ul class="log">${[...it.log].reverse().map(l=>`<li><b>${esc(l.note)}</b><br><span class="meta">${fmt(l.t)}${l.by?" by "+esc(l.by):""}</span></li>`).join("")}</ul></div>`}
+function renderTrack(q){
+  q=norm(q);const out=$("#t-out");
+  if(!q){out.innerHTML=`<p class="empty">Type your ${tmode==="id"?"complaint":"student"} ID first.</p>`;return}
+  const f=tmode==="id"?db.items.filter(i=>i.id===(/^\d+$/.test(q)?"CMP-"+q:q)):db.items.filter(i=>norm(i.roll||"")===q);
+  if(f.length){out.innerHTML=(tmode==="sid"?`<p class="meta">Found ${f.length} complaint${f.length>1?"s":""} for Student ID <b>${esc(q)}</b>.</p>`:"")+f.map(trackCard).join("");return}
+  out.innerHTML=tmode==="id"?`<p class="empty">No complaint found with ID “${esc(q)}”.<br>Forgot your ID? <button class="btn sm ghost" data-sid="1">Search with Student ID</button></p>`:`<p class="empty">No complaints found for Student ID “${esc(q)}”. Use the same Student ID you typed while reporting.</p>`;
+}
+$("#t-go").onclick=()=>renderTrack($("#t-q").value);
+$("#t-q").onkeydown=e=>{if(e.key==="Enter")renderTrack(e.target.value)};
+
+/* board */
+$("#b-zone").innerHTML=`<option value="All">All locations</option>`+ZONES.map(z=>`<option>${z}</option>`).join("");
+function renderBoard(){
+  const z=$("#b-zone").value,s=$("#b-st").value;
+  const l=db.items.filter(i=>(z==="All"||i.zone===z)&&(s==="all"||(s==="open"&&i.stage<3)||(s==="done"&&i.stage===3)||(s==="rej"&&i.stage===4)))
+    .sort((a,b)=>(a.stage>=3)-(b.stage>=3)||(W[b.pri]*10+b.votes)-(W[a.pri]*10+a.votes));
+  $("#b-list").innerHTML=l.length?l.map(it=>{const v=db.voted.includes(it.id);return `<div class="job ${it.pri}"><div class="top"><b class="id">${it.id}</b><span><span class="b p-${it.pri}">${it.pri}</span> <span class="b s${it.stage}">${STAGES[it.stage]}</span></span></div>
+  <p>${CATS[it.cat]} ${esc(it.desc)}</p>${it.stage===4?`<p class="meta"><b>Rejected.</b> Reason: ${esc(it.reason||"Not specified")}</p>`:""}<div class="meta">${where(it)}. Filed ${age(it.t)}</div>
+  <div class="row"><button class="btn sm ghost" data-vote="${it.id}" ${v||it.stage>=3?"disabled":""}>${v?"Counted":"Me too"} (${it.votes})</button><span></span></div></div>`}).join(""):`<p class="empty">Nothing here. Everything in this view is fixed, or nobody has reported yet.</p>`;
+}
+$("#b-zone").onchange=$("#b-st").onchange=renderBoard;
+function vote(e){const id=e.target.dataset.vote;if(!id)return;const it=db.items.find(i=>i.id===id);if(it&&!db.voted.includes(id)){it.votes++;db.voted.push(id);save();renderBoard();toast("Thanks, your vote was added to "+id)}}
+$("#b-list").onclick=vote;$("#side-list").onclick=vote;
+
+/* office */
+const STAFF={STF101:{name:"Mr. Ramesh Kumar",role:"Maintenance Supervisor",dept:"Estate Office",code:"1234"},STF102:{name:"Ms. Anita Verma",role:"Hostel Warden",dept:"Hostel Administration",code:"2468"},STF103:{name:"Mr. Suresh Patil",role:"IT Support Lead",dept:"Computer Centre",code:"1357"}};
+let staff=null,pend=null,tries=0,aerr="";
+const ini=n=>n.replace(/^(Mr|Ms|Mrs|Dr)\.\s*/,"").split(" ").map(w=>w[0]).join("");
+const who=s=>`<div class="av">${ini(s.name)}</div><div><h3>${esc(s.name)}</h3><div class="meta">${esc(s.role)}, ${esc(s.dept)}</div><div class="meta">Staff ID ${s.id}</div></div>`;
+function renderLogin(){
+  const el=$("#a-body");el.className="narrow";const err=`<div class="msg" role="alert">${esc(aerr)}</div>`;aerr="";
+  if(!pend){el.innerHTML=`<p class="meta">For maintenance staff only. Sign in with your staff college ID.</p><label for="a-sid">Staff college ID</label><div class="row"><input id="a-sid" maxlength="12" placeholder="e.g. STF101" autocomplete="off"><button class="btn sm" id="a-find">Continue</button></div>${err}<div class="hint">Demo accounts: STF101 (code 1234), STF102 (code 2468), STF103 (code 1357).</div>`;return}
+  el.innerHTML=`<p class="meta">Account found. Confirm it is you.</p><div class="prof">${who(pend)}</div><label for="a-code">Enter your access code</label><div class="row"><input id="a-code" type="password" inputmode="numeric" maxlength="8" autocomplete="off"><button class="btn sm" id="a-login">Open dashboard</button></div>${err}<p><button class="btn sm ghost" id="a-back">Not you? Use a different ID</button></p>`;
+  $("#a-code").focus();
+}
+const mgr=i=>`<div class="job ${i.pri}" data-id="${i.id}"><div class="top"><b class="id">${i.id}</b><span><span class="b p-${i.pri}">${i.pri}</span> <span class="b s${i.stage}">${STAGES[i.stage]}</span></span></div>
+  <p>${CATS[i.cat]} ${esc(i.desc)}</p><div class="meta">${esc(i.name)}${i.roll?" (ID "+esc(i.roll)+")":""}, ${where(i)}. Filed ${age(i.t)}. Votes: ${i.votes}</div>
+  ${i.stage===4?`<div class="rejbox"><b>Rejected by ${esc(i.rejBy)}</b><p>Reason: ${esc(i.reason)}</p><button class="btn sm ghost m-reopen">Reopen complaint</button></div>`:`<div class="row"><select class="m-stage" aria-label="Status">${STAGES.slice(0,4).map((s,n)=>`<option value="${n}" ${n===i.stage?"selected":""}>${s}</option>`).join("")}</select>
+  <select class="m-team" aria-label="Assign to"><option value="">Assign to...</option>${TEAMS.map(t=>`<option ${t===i.team?"selected":""}>${t}</option>`).join("")}</select>
+  <input class="m-note" placeholder="Remark for student (optional)" maxlength="80">
+  <button class="btn sm m-save">Save update</button><button class="btn sm ghost m-rej">Reject</button></div>
+  <div class="row rej" hidden><input class="m-reason" placeholder="Reason for rejection (the student will see this)" maxlength="140"><button class="btn sm m-rejok">Confirm rejection</button><button class="btn sm ghost m-rejno">Cancel</button></div>`}</div>`;
+function renderAdmin(){
+  if(!staff){renderLogin();return}
+  $("#a-body").className="";
+  const it=db.items,open=it.filter(i=>i.stage<3),done=it.filter(i=>i.stage===3);
+  const res=done.map(i=>{const l=[...i.log].reverse().find(x=>x.s===3);return l?(l.t-i.t)/DAY:0});
+  const avg=res.length?(res.reduce((a,b)=>a+b,0)/res.length).toFixed(1):"0";
+  const mx=Math.max(1,...Object.keys(CATS).map(c=>it.filter(i=>i.cat===c).length));
+  const zc=ZONES.map(z=>[z,open.filter(i=>i.zone===z).length]).filter(x=>x[1]).sort((a,b)=>b[1]-a[1]).slice(0,3);
+  $("#a-body").innerHTML=`<div class="prof">${who(staff)}<button class="btn sm ghost" id="a-out">Log out</button></div>
+  <div class="stats"><div class="stat"><b>${it.length}</b><span>Total complaints</span></div><div class="stat"><b>${it.filter(i=>i.stage===0).length}</b><span>Waiting</span></div><div class="stat"><b>${it.filter(i=>i.stage===1||i.stage===2).length}</b><span>Being fixed</span></div><div class="stat"><b>${done.length}</b><span>Resolved</span></div><div class="stat"><b>${it.filter(i=>i.stage===4).length}</b><span>Rejected</span></div><div class="stat"><b>${avg}</b><span>Avg days to resolve</span></div></div>
+  <div class="two" style="margin-top:0"><div class="stat"><h3>Complaints by type</h3>${Object.keys(CATS).map(c=>{const n=it.filter(i=>i.cat===c).length;return `<div class="bar"><span>${CATS[c]} ${c}</span><div><u style="width:${n/mx*100}%"></u></div><b>${n}</b></div>`}).join("")}</div>
+  <div class="stat"><h3>Hotspots (open issues)</h3>${zc.length?zc.map(([z,n])=>`<p style="margin:8px 0">🔥 <b>${z}</b>: ${n} open</p>`).join(""):`<p class="meta">No open issues.</p>`}<p class="meta">Send the team to the hotspot first.</p></div></div>
+  <h3 style="margin:16px 0 8px">Manage complaints</h3>
+  <div class="cards wide">${[...it].sort((a,b)=>(a.stage>=3)-(b.stage>=3)||W[b.pri]-W[a.pri]).map(mgr).join("")}</div>
+  <div class="row"><button class="btn sm ghost" id="a-reset">Reset demo data</button></div>`;
+}
+$("#a-body").onclick=e=>{
+  const t=e.target,id=t.id;
+  if(id==="a-find"){const raw=$("#a-sid").value.trim(),k=norm(raw),s=STAFF[k];
+    if(!raw){aerr="Enter your staff college ID."}else if(!s){aerr="No staff member found with ID “"+raw+"”."}else{pend={id:k,...s};tries=0}
+    renderLogin();return}
+  if(id==="a-login"){
+    if($("#a-code").value===pend.code){staff=pend;pend=null;renderAdmin();toast("Welcome, "+staff.name);return}
+    tries++;aerr=tries>=3?"Too many wrong codes. Start again with your staff ID.":"Incorrect code. "+(3-tries)+(3-tries>1?" attempts":" attempt")+" left.";
+    if(tries>=3)pend=null;renderLogin();return}
+  if(id==="a-back"){pend=null;renderLogin();return}
+  if(id==="a-out"){staff=null;pend=null;renderAdmin();return}
+  if(id==="a-reset"){if(t.dataset.sure){db=seed();save();renderAdmin();toast("Demo data restored")}else{t.dataset.sure=1;t.textContent="Click again to confirm"}return}
+  const card=t.closest("[data-id]");if(!card||!staff)return;
+  const it=db.items.find(i=>i.id===card.dataset.id),c=t.classList,by=staff.name;
+  if(c.contains("m-rej")){const r=card.querySelector(".rej");r.hidden=false;r.querySelector("input").focus();return}
+  if(c.contains("m-rejno")){card.querySelector(".rej").hidden=true;return}
+  if(c.contains("m-rejok")){
+    const r=card.querySelector(".m-reason").value.trim();
+    if(r.length<8){toast("Write a clear reason (at least 8 characters). The student will read it.");return}
+    it.stage=4;it.reason=r;it.rejBy=staff.name+", "+staff.role;it.log.push({s:4,t:Date.now(),by,note:"Rejected: "+r});
+    save();renderAdmin();toast(it.id+" rejected. The student can now see the reason.");return}
+  if(c.contains("m-reopen")){it.stage=0;it.team="";it.reason="";it.rejBy="";it.log.push({s:0,t:Date.now(),by,note:"Complaint reopened"});save();renderAdmin();toast(it.id+" reopened");return}
+  if(c.contains("m-save")){
+    const st=+card.querySelector(".m-stage").value,team=card.querySelector(".m-team").value,note=card.querySelector(".m-note").value.trim();
+    if(st>=1&&!team){toast("Assign a team before moving past Registered");return}
+    it.team=team;
+    if(st!==it.stage){it.stage=st;it.log.push({s:st,t:Date.now(),by,note:note||["Complaint registered","Assigned to "+team,"Work started by "+team,"Fixed and verified"][st]})}
+    else if(note)it.log.push({s:st,t:Date.now(),by,note});
+    save();renderAdmin();toast("Updated "+it.id);
+  }
+};
+$("#a-body").onkeydown=e=>{if(e.key!=="Enter")return;if(e.target.id==="a-sid")$("#a-find").click();if(e.target.id==="a-code")$("#a-login").click()};
+renderKpis();renderSide();show("report");
+</script>
+</body>
+</html>
